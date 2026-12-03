@@ -48,7 +48,9 @@ jobs:
           file: Dockerfile.deploy
           platforms: linux/amd64,linux/arm64
           push: true
-          tags: ${{ env.IMAGE }}:sha-${{ github.sha }}
+          tags: |
+            ${{ env.IMAGE }}:sha-${{ github.sha }}
+            ${{ env.IMAGE }}:latest
           labels: org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
 
       - name: Record image digest
